@@ -46,10 +46,5 @@ vercel.json             Vercel deployment config
 ```
 
 ## Deployment (Vercel)
+https://heart-disease-analysis-with-tableau.vercel.app
 
-This app is configured to run on Vercel via its Python (WSGI) runtime.
-
-1. Install the Vercel CLI: `npm i -g vercel` (or use `npx vercel`)
-2. From the project root, run `vercel login` then `vercel` (preview) or `vercel --prod` (production)
-
-Or deploy from the [Vercel dashboard](https://vercel.com/new) by importing this Git repository — it will pick up `vercel.json` automatically.
