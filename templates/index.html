@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Analysis</title>
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
+
+    <!-- Page Loader -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fa-solid fa-heart-pulse me-2" aria-hidden="true"></i>
+                <span>Heart Disease Analysis</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" aria-current="page">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#problem">Problem</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#objectives">Objectives</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#story">Story</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#insights">Insights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#technologies">Technologies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#connect">Connect</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Heart Disease Analysis</h1>
+                    <p class="hero-tagline">Analyze &bull; Visualize &bull; Prevent</p>
+                    <p class="hero-description">
+                        A data-driven platform that explores heart disease patterns, uncovers key risk
+                        factors, and turns clinical data into clear, actionable insights to support
+                        early detection and prevention.
+                    </p>
+                    <div class="hero-buttons d-flex flex-wrap gap-3">
+                        <a href="#dashboard" class="btn btn-danger btn-lg">Explore Dashboard</a>
+                        <a href="#story" class="btn btn-outline-primary btn-lg">View Tableau Story</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="illustration-badge hero-image">
+                        <div class="badge-circle">
+                            <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80" alt="Doctor holding a red stethoscope, representing heart health monitoring" class="badge-photo" loading="lazy">
+                        </div>
+                        <div class="badge-float badge-float-1" aria-hidden="true"><i class="fa-solid fa-stethoscope"></i></div>
+                        <div class="badge-float badge-float-2" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+    <!-- Problem Statement Section -->
+    <section id="problem" class="section-padding fade-in-section" aria-labelledby="problem-heading">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 fade-left">
+                    <h2 id="problem-heading" class="section-title">Problem Statement</h2>
+
+                    <h6 class="about-subheading"><i class="fa-solid fa-heart-circle-exclamation" aria-hidden="true"></i> The Health Challenge</h6>
+                    <p class="section-text">
+                        Heart disease remains one of the leading causes of mortality worldwide, and
+                        its impact continues to grow due to lifestyle changes, poor dietary habits,
+                        and lack of physical activity. Despite advances in medicine, prevention and
+                        early detection remain critical in reducing the risk of severe outcomes.
+                        However, analyzing large-scale health data — patient demographics, medical
+                        history, lifestyle choices, and clinical indicators — requires advanced
+                        tools for extracting insights.
+                    </p>
+
+                    <h6 class="about-subheading"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Our Approach with Tableau</h6>
+                    <p class="section-text">
+                        This project uses Tableau as a powerful data visualization and business
+                        intelligence tool to analyze heart disease data. The goal is to transform
+                        raw data into meaningful dashboards, highlight key risk factors, and
+                        identify correlations that support better decision-making for healthcare
+                        providers, policymakers, and individuals — uncovering hidden trends,
+                        comparing patient groups, and telling stories through data that aid in
+                        preventive care and awareness.
+                    </p>
+                </div>
+                <div class="col-lg-6 text-center fade-right">
+                    <div class="illustration-badge section-image">
+                        <div class="badge-circle">
+                            <img src="https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?auto=format&fit=crop&w=800&q=80" alt="Healthcare professionals analyzing medical data on screens" class="badge-photo" loading="lazy">
+                        </div>
+                        <div class="badge-float badge-float-1" aria-hidden="true"><i class="fa-solid fa-venus-mars"></i></div>
+                        <div class="badge-float badge-float-2" aria-hidden="true"><i class="fa-solid fa-hourglass-half"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section id="objectives" class="section-padding bg-light fade-in-section" aria-labelledby="objectives-heading">
+        <div class="container">
+            <h2 id="objectives-heading" class="section-title text-center mb-5">Project Objectives</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-4">
+                <div class="col">
+                    <div class="card objective-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-solid fa-venus-mars objective-icon" aria-hidden="true"></i>
+                            <h5 class="card-title">Gender Analysis</h5>
+                            <p class="card-text">Explore how heart disease prevalence and risk factors differ across genders.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card objective-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-solid fa-hourglass-half objective-icon" aria-hidden="true"></i>
+                            <h5 class="card-title">Age Analysis</h5>
+                            <p class="card-text">Understand how age groups correlate with the likelihood of heart disease.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card objective-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-solid fa-person-running objective-icon" aria-hidden="true"></i>
+                            <h5 class="card-title">Lifestyle Analysis</h5>
+                            <p class="card-text">Assess the impact of habits such as smoking, exercise, and diet on heart health.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card objective-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-solid fa-notes-medical objective-icon" aria-hidden="true"></i>
+                            <h5 class="card-title">Health Condition Analysis</h5>
+                            <p class="card-text">Examine clinical indicators like blood pressure and cholesterol levels.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card objective-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-solid fa-chart-column objective-icon" aria-hidden="true"></i>
+                            <h5 class="card-title">Interactive Dashboard</h5>
+                            <p class="card-text">Bring every finding together into one explorable Tableau dashboard and story.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Workflow Section -->
+    <section id="workflow" class="section-padding fade-in-section" aria-labelledby="workflow-heading">
+        <div class="container">
+            <h2 id="workflow-heading" class="section-title text-center mb-3">Project Workflow</h2>
+            <p class="section-text text-center mb-5">
+                From raw records to actionable insight — the step-by-step process behind this analysis.
+            </p>
+            <div class="workflow-timeline">
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                    <h6 class="workflow-title">Data Collection</h6>
+                </div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i class="fa-solid fa-broom" aria-hidden="true"></i></div>
+                    <h6 class="workflow-title">Data Preparation</h6>
+                </div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></div>
+                    <h6 class="workflow-title">Visualization</h6>
+                </div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
+                    <h6 class="workflow-title">Dashboard</h6>
+                </div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+                    <h6 class="workflow-title">Story</h6>
+                </div>
+                <div class="workflow-step">
+                    <div class="workflow-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+                    <h6 class="workflow-title">Insights</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Statistics Section -->
+    <section id="statistics" class="section-padding bg-light fade-in-section" aria-labelledby="statistics-heading">
+        <div class="container">
+            <h2 id="statistics-heading" class="section-title text-center mb-5">Project Statistics</h2>
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
+                <div class="col">
+                    <div class="card stat-card h-100 text-center">
+                        <div class="card-body">
+                            <p class="stat-number">4500</p>
+                            <p class="stat-label">Records</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card stat-card h-100 text-center">
+                        <div class="card-body">
+                            <p class="stat-number">10</p>
+                            <p class="stat-label">Visualizations</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card stat-card h-100 text-center">
+                        <div class="card-body">
+                            <p class="stat-number">2</p>
+                            <p class="stat-label">Tableau Views</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card stat-card h-100 text-center">
+                        <div class="card-body">
+                            <p class="stat-number">10</p>
+                            <p class="stat-label">Story Points</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card stat-card h-100 text-center">
+                        <div class="card-body">
+                            <p class="stat-number">5</p>
+                            <p class="stat-label">Interactive Filters</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Story Section -->
+    <section id="story" class="section-padding fade-in-section" aria-labelledby="story-heading">
+        <div class="container">
+            <h2 id="story-heading" class="section-title text-center mb-3">The Data Story</h2>
+            <p class="section-text text-center mb-4">
+                A guided, point-by-point walkthrough of the heart disease dataset — follow along
+                as each frame builds the narrative from raw records to key findings.
+            </p>
+            <div class="text-center mb-4">
+                <a href="https://public.tableau.com/views/shared/N9X8GN3G9"
+                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
+                    <i class="fa-solid fa-arrow-up-right-from-square me-2" aria-hidden="true"></i>Open in Tableau Public
+                </a>
+            </div>
+        </div>
+        <div class="container-fluid px-0 px-md-3">
+            <div class="tableau-frame">
+                <div class="tableau-loading" aria-hidden="true">
+                    <div class="loader-spinner"></div>
+                </div>
+                <div class='tableauPlaceholder' id='viz1783248723787' style='position: relative'><noscript><a href='#'><img alt='🫀Heart Disease Analysis Story ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;N9&#47;N9X8GN3G9&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='path' value='shared&#47;N9X8GN3G9' /> <param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;N9&#47;N9X8GN3G9&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+                <script type='text/javascript'>
+                    var divElement = document.getElementById('viz1783248723787');
+                    var vizElement = divElement.getElementsByTagName('object')[0];
+                    vizElement.style.width='100%';vizElement.style.height='795px';
+                    var scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Dashboard Section -->
+    <section id="dashboard" class="section-padding bg-light fade-in-section" aria-labelledby="dashboard-heading">
+        <div class="container">
+            <h2 id="dashboard-heading" class="section-title text-center mb-3">Live Dashboard</h2>
+            <p class="section-text text-center mb-4">
+                Dive into the full interactive dashboard to explore heart disease trends across
+                age, gender, lifestyle habits, and clinical health indicators. Use the built-in
+                filters and navigation to interact with the data in real time.
+            </p>
+            <div class="text-center mb-4">
+                <a href="https://public.tableau.com/views/HeartDiseaseAnalysis-2_17832483294620/Home"
+                   target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary">
+                    <i class="fa-solid fa-arrow-up-right-from-square me-2" aria-hidden="true"></i>Open in Tableau Public
+                </a>
+            </div>
+        </div>
+        <div class="container-fluid px-0 px-md-3">
+            <div class="tableau-frame">
+                <div class="tableau-loading" aria-hidden="true">
+                    <div class="loader-spinner"></div>
+                </div>
+                <div class='tableauPlaceholder' id='viz1783249316763' style='position: relative'><noscript><a href='#'><img alt='🫀Heart Disease Analysis Dashboard ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;He&#47;HeartDiseaseAnalysis-2_17832483294620&#47;Home&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='HeartDiseaseAnalysis-2_17832483294620&#47;Home' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;He&#47;HeartDiseaseAnalysis-2_17832483294620&#47;Home&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>
+                <script type='text/javascript'>
+                    var divElement = document.getElementById('viz1783249316763');
+                    var vizElement = divElement.getElementsByTagName('object')[0];
+                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.minHeight='595px';vizElement.style.maxHeight='895px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.minHeight='595px';vizElement.style.maxHeight='895px';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} else { vizElement.style.width='100%';vizElement.style.height='2527px';}
+                    var scriptElement = document.createElement('script');
+                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Insights Section -->
+    <section id="insights" class="section-padding bg-light fade-in-section" aria-labelledby="insights-heading">
+        <div class="container">
+            <h2 id="insights-heading" class="section-title text-center mb-3">Key Insights</h2>
+            <p class="section-text text-center mb-5">
+                What the data reveals once age, lifestyle, and clinical indicators are analyzed together.
+            </p>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card insight-card h-100">
+                        <div class="card-body">
+                            <i class="fa-solid fa-hourglass-half insight-icon" aria-hidden="true"></i>
+                            <p class="card-text">Heart disease cases increase steadily with age, particularly beyond 45 years.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card insight-card h-100">
+                        <div class="card-body">
+                            <i class="fa-solid fa-smoking insight-icon" aria-hidden="true"></i>
+                            <p class="card-text">Smoking is strongly associated with a higher risk of developing heart disease.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card insight-card h-100">
+                        <div class="card-body">
+                            <i class="fa-solid fa-person-running insight-icon" aria-hidden="true"></i>
+                            <p class="card-text">Regular physical activity contributes to noticeably better heart health outcomes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card insight-card h-100">
+                        <div class="card-body">
+                            <i class="fa-solid fa-droplet insight-icon" aria-hidden="true"></i>
+                            <p class="card-text">Diabetes and prior stroke history are significant contributing risk factors.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card insight-card h-100">
+                        <div class="card-body">
+                            <i class="fa-solid fa-venus-mars insight-icon" aria-hidden="true"></i>
+                            <p class="card-text">Gender differences are observable in both prevalence and risk factor patterns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technologies Used Section -->
+    <section id="technologies" class="section-padding fade-in-section" aria-labelledby="technologies-heading">
+        <div class="container">
+            <h2 id="technologies-heading" class="section-title text-center mb-5">Technologies Used</h2>
+            <div class="row row-cols-2 row-cols-md-4 g-4">
+                <div class="col">
+                    <div class="card tech-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-brands fa-python tech-icon" aria-hidden="true"></i>
+                            <p class="tech-label">Python</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tech-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-solid fa-flask tech-icon" aria-hidden="true"></i>
+                            <p class="tech-label">Flask</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tech-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-solid fa-chart-column tech-icon" aria-hidden="true"></i>
+                            <p class="tech-label">Tableau Public</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tech-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-brands fa-bootstrap tech-icon" aria-hidden="true"></i>
+                            <p class="tech-label">Bootstrap</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tech-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-brands fa-html5 tech-icon" aria-hidden="true"></i>
+                            <p class="tech-label">HTML5</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tech-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-brands fa-css3-alt tech-icon" aria-hidden="true"></i>
+                            <p class="tech-label">CSS3</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tech-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-brands fa-js tech-icon" aria-hidden="true"></i>
+                            <p class="tech-label">JavaScript</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card tech-card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fa-brands fa-font-awesome tech-icon" aria-hidden="true"></i>
+                            <p class="tech-label">Font Awesome</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Section (Developer + Contact) -->
+    <section id="connect" class="section-padding bg-light fade-in-section" aria-labelledby="connect-heading">
+        <div class="container">
+            <h2 id="connect-heading" class="section-title text-center mb-5">Connect</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card connect-card text-center">
+                        <div class="card-body p-4">
+                            <img src="https://ui-avatars.com/api/?name=Sai+Tharun+Kishore&background=dc3545&color=fff&size=160&rounded=true" alt="Sai Tharun Kishore Patnala avatar" class="connect-avatar mb-3">
+                            <h5 class="card-title mb-1">Sai Tharun Kishore Patnala</h5>
+                            <p class="text-muted mb-3">CS Student &middot; ANITS</p>
+
+                            <div class="connect-skills mb-4" aria-label="Skills demonstrated">
+                                <span class="connect-skill-chip" title="Data Analytics"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+                                <span class="connect-skill-chip" title="Tableau Public"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                                <span class="connect-skill-chip" title="Python"><i class="fa-brands fa-python" aria-hidden="true"></i></span>
+                                <span class="connect-skill-chip" title="Flask"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
+                                <span class="connect-skill-chip" title="Data Storytelling"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                            </div>
+
+                            <div class="d-flex flex-wrap justify-content-center gap-3">
+                                <a href="mailto:simplesaitharun@gmail.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Send an email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                                <a href="https://github.com/saitharun-student-27" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                                <a href="https://www.linkedin.com/in/sai-tharun-kishore" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <a class="footer-brand d-inline-flex align-items-center mb-3" href="#">
+                        <i class="fa-solid fa-heart-pulse me-2" aria-hidden="true"></i>
+                        <span>Heart Disease Analysis</span>
+                    </a>
+                    <p class="footer-text">
+                        A data-driven healthcare analytics platform that turns clinical and
+                        lifestyle records into clear, actionable insights for prevention and
+                        early detection.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-sm-6">
+                    <h6 class="footer-heading">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#problem">Problem</a></li>
+                        <li><a href="#story">Story</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#connect">Connect</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <h6 class="footer-heading">Project</h6>
+                    <ul class="footer-links">
+                        <li><a href="#objectives">Objectives</a></li>
+                        <li><a href="#workflow">Workflow</a></li>
+                        <li><a href="#statistics">Statistics</a></li>
+                        <li><a href="#insights">Insights</a></li>
+                        <li><a href="#technologies">Technologies</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="footer-heading">Connect</h6>
+                    <div class="footer-socials">
+                        <a href="https://www.linkedin.com/in/sai-tharun-kishore" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                        <a href="https://github.com/saitharun-student-27" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        <a href="mailto:simplesaitharun@gmail.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Send an email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center">
+                <p class="mb-0">&copy; {{ current_year }} Heart Disease Analysis. All rights reserved.</p>
+                <p class="mb-0">Built with <i class="fa-solid fa-heart" aria-hidden="true"></i> using Flask &amp; Tableau</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
